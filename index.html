@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSA30203 E-Portfolio | Computer Network Security</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-subtle: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --accent: #0f766e;
+      --accent-soft: #ccfbf1;
+      --accent-dark: #115e59;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 16px rgba(15, 23, 42, 0.04);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header / Hero */
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #134e4a 100%);
+      color: #f8fafc;
+      padding: 3.5rem 1.5rem 3rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .badge {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: rgba(204, 251, 241, 0.14);
+      color: #5eead4;
+      border: 1px solid rgba(94, 234, 212, 0.3);
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    header h1 {
+      font-size: clamp(1.75rem, 3.2vw, 2.4rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+
+    header p {
+      color: #cbd5e1;
+      max-width: 680px;
+      font-size: 1rem;
+    }
+
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.5rem;
+      margin-top: 1.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 0.88rem;
+      color: #e2e8f0;
+    }
+
+    .meta-bar span strong {
+      color: #5eead4;
+      font-weight: 600;
+    }
+
+    /* Sticky Navigation */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.65rem 1.5rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0.4rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .nav-links::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      font-weight: 500;
+      padding: 0.4rem 0.75rem;
+      border-radius: 8px;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      background: var(--surface-subtle);
+      color: var(--accent-dark);
+    }
+
+    /* Main Content */
+    main {
+      padding: 2.25rem 1.5rem 4rem;
+    }
+
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      margin-bottom: 1.75rem;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 4.5rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    h3 {
+      font-size: 1.02rem;
+      font-weight: 600;
+      margin: 1.25rem 0 0.5rem;
+      color: var(--text);
+    }
+
+    p {
+      color: var(--text-muted);
+      margin-bottom: 0.9rem;
+    }
+
+    ul {
+      padding-left: 1.25rem;
+      color: var(--text-muted);
+      margin-bottom: 0.9rem;
+    }
+
+    li {
+      margin-bottom: 0.45rem;
+    }
+
+    li strong {
+      color: var(--text);
+    }
+
+    /* Grids & Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-top: 0.75rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.15rem;
+      margin-top: 0.75rem;
+    }
+
+    .subcard {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+    }
+
+    .subcard h3 {
+      margin-top: 0;
+      color: var(--accent-dark);
+    }
+
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      list-style: none;
+      padding: 0;
+      margin-top: 0.5rem;
+    }
+
+    .pill-list li {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+      margin: 0;
+    }
+
+    .highlight-box {
+      background: #f0fdfa;
+      border-left: 4px solid var(--accent);
+      padding: 1rem 1.25rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1rem 0;
+    }
+
+    .highlight-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      text-align: left;
+    }
+
+    thead {
+      background: var(--surface-subtle);
+    }
+
+    th, td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    td {
+      color: var(--text-muted);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .status-tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    /* Reflection Q&A */
+    .reflection-item {
+      padding: 0.95rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .reflection-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .reflection-q {
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.35rem;
+    }
+
+    /* Evidence Cards */
+    .evidence-card {
+      border: 1px dashed #cbd5e1;
+      background: var(--surface-subtle);
+      border-radius: 10px;
+      padding: 1.15rem;
+    }
+
+    .evidence-card code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      background: #e2e8f0;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    @media (max-width: 640px) {
+      section {
+        padding: 1.35rem;
+      }
+      header {
+        padding: 2.5rem 1.25rem 2.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO HEADER -->
+  <header>
+    <div class="container">
+      <span class="badge">CSA30203 · Special Topics in Computer Network Security</span>
+      <h1>Career &amp; Network Security e-Portfolio</h1>
+      <p>Exploring security-focused computing pathways, evaluating network security relevance, and mapping a practical roadmap toward defensive security operations.</p>
+      <div class="meta-bar">
+        <span><strong>Student:</strong> Anees Yasmin (Replace/Add Matric No.)</span>
+        <span><strong>Program:</strong> Bachelor of Computer Science (Computer Network Security)</span>
+        <span><strong>Institution:</strong> Universiti Sultan Zainal Abidin (UniSZA)</span>
+        <span><strong>Target Pathway:</strong> SOC Analyst</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- STICKY NAVIGATION -->
+  <nav aria-label="Portfolio sections">
+    <div class="container nav-links">
+      <a href="#sec-a">(a) Background</a>
+      <a href="#sec-b">(b) Career Exploration</a>
+      <a href="#sec-c">(c) Selected Career</a>
+      <a href="#sec-d">(d) Future Prospects</a>
+      <a href="#sec-e">(e) Skills &amp; Gaps</a>
+      <a href="#sec-f">(f) Development Plan</a>
+      <a href="#sec-g">(g) Reflection</a>
+      <a href="#sec-h">(h) Evidence &amp; References</a>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- SECTION A -->
+    <section id="sec-a">
+      <div class="section-header">
+        <span class="section-tag">Section (a)</span>
+        <h2>My Academic Background, Interests and Career Direction</h2>
+      </div>
+      <p>
+        I am currently pursuing a <strong>Bachelor of Computer Science (Computer Network Security)</strong> at <strong>Universiti Sultan Zainal Abidin (UniSZA)</strong>. Through my coursework and independent hands-on practice, I have developed a strong interest in how systems behave beneath the surface, how vulnerabilities arise, and how organizations detect and defend against real-world threats.
+      </p>
+
+      <div class="grid-2">
+        <div class="subcard">
+          <h3>Computing Areas of Interest</h3>
+          <ul>
+            <li><strong>Security Operations:</strong> Monitoring alerts, log analysis, and active defense.</li>
+            <li><strong>Digital Investigation:</strong> Tracing anomalies, reconstructing timelines, and root-cause analysis.</li>
+            <li><strong>Software Development:</strong> Writing clean code and understanding how application logic works.</li>
+          </ul>
+        </div>
+        <div class="subcard">
+          <h3>Type of Work &amp; Initial Aspiration</h3>
+          <p>
+            I am drawn to <strong>defensive and investigative work</strong>—watching system behavior, piecing together clues when something looks unusual, and protecting infrastructure rather than only building features.
+          </p>
+          <p style="margin-bottom:0;">
+            <strong>Initial Career Aspiration:</strong> <strong>SOC (Security Operations Center) Analyst</strong>, building front-line detection, triage, and incident response experience.
+          </p>
+        </div>
+      </div>
+
+      <h3>Existing Technical &amp; Personal Skills</h3>
+      <ul class="pill-list">
+        <li>Programming &amp; Problem-Solving</li>
+        <li>Networking Basics (TCP/IP, Ports, Protocols)</li>
+        <li>Operating Systems &amp; Linux CLI (OverTheWire Bandit)</li>
+        <li>Web Mechanics &amp; Flaw Discovery (OverTheWire Natas)</li>
+        <li>Continuous Self-Learning</li>
+        <li>Clear Technical Communication</li>
+      </ul>
+    </section>
+
+    <!-- SECTION B -->
+    <section id="sec-b">
+      <div class="section-header">
+        <span class="section-tag">Section (b)</span>
+        <h2>Career Exploration</h2>
+      </div>
+      <p>
+        Before locking in a primary focus, I explored three security-related computing pathways that align with my technical background and investigative mindset.
+      </p>
+
+      <div class="grid-3">
+        <!-- Career 1 -->
+        <div class="subcard">
+          <h3>1. Digital Forensics Analyst</h3>
+          <p><strong>General Area:</strong> Digital Investigation</p>
+          <ul>
+            <li><strong>Main Responsibilities:</strong> Preserve, acquire, and examine digital artifacts from endpoints, storage media, memory, and network logs after security incidents or policy breaches.</li>
+            <li><strong>Technical Skills:</strong> OS internals, file systems, disk/memory/network forensics, log timeline analysis, scripting.</li>
+            <li><strong>Personal Skills:</strong> Attention to detail, integrity, chain-of-custody discipline, clear reporting.</li>
+            <li><strong>Certifications:</strong> GIAC GCFE / GCFA, EC-Council CHFI, CompTIA CySA+.</li>
+            <li><strong>Industries:</strong> Cybersecurity consulting, law enforcement, finance, government, incident response teams.</li>
+            <li><strong>Progression:</strong> Junior Forensics Analyst &rarr; Senior Digital Forensics Investigator &rarr; DFIR Lead.</li>
+          </ul>
+        </div>
+
+        <!-- Career 2 -->
+        <div class="subcard">
+          <h3>2. AI Security Analyst</h3>
+          <p><strong>General Area:</strong> Artificial Intelligence</p>
+          <ul>
+            <li><strong>Main Responsibilities:</strong> Assess and secure AI/ML pipelines, data flows, and model deployments against prompt injection, data poisoning, model leakage, and API abuse.</li>
+            <li><strong>Technical Skills:</strong> Python programming, ML workflow fundamentals, API/cloud security, threat modeling.</li>
+            <li><strong>Personal Skills:</strong> Analytical thinking, adaptability, risk communication across technical and non-technical teams.</li>
+            <li><strong>Certifications:</strong> Security+ / CySA+, cloud security credentials, AI governance &amp; security specializations.</li>
+            <li><strong>Industries:</strong> Tech/SaaS companies, fintech, enterprise AI adopters, research &amp; consulting.</li>
+            <li><strong>Progression:</strong> AI Security Analyst &rarr; AI/ML Security Engineer &rarr; Principal AI Security Specialist.</li>
+          </ul>
+        </div>
+
+        <!-- Career 3 -->
+        <div class="subcard">
+          <h3>3. Web Application Security Specialist</h3>
+          <p><strong>General Area:</strong> Web Development</p>
+          <ul>
+            <li><strong>Main Responsibilities:</strong> Identify, validate, and help remediate vulnerabilities in web apps and APIs (such as broken access control, injection, XSS, and session flaws).</li>
+            <li><strong>Technical Skills:</strong> HTTP/HTTPS, web architecture, secure coding, vulnerability testing, scripting.</li>
+            <li><strong>Personal Skills:</strong> Creative problem-solving, persistence, constructive developer collaboration.</li>
+            <li><strong>Certifications:</strong> eWPT / eWPTX, PortSwigger BSCP, OffSec OSWE.</li>
+            <li><strong>Industries:</strong> E-commerce, banking/fintech, software houses, security consultancies.</li>
+            <li><strong>Progression:</strong> Junior AppSec Analyst &rarr; Web App Security Specialist &rarr; Application Security Architect.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION C -->
+    <section id="sec-c">
+      <div class="section-header">
+        <span class="section-tag">Section (c)</span>
+        <h2>My Selected Career: SOC Analyst &amp; Relevance to Network Security</h2>
+      </div>
+
+      <div class="highlight-box">
+        <p>
+          <strong>Selected Pathway:</strong> <strong>SOC (Security Operations Center) Analyst</strong> — bridging my Computer Network Security degree, command-line/programming practice, and natural interest in defensive monitoring and investigation.
+        </p>
+      </div>
+
+      <h3>Why I Selected This Career &amp; How It Fits My Interests</h3>
+      <p>
+        I chose <strong>SOC Analyst</strong> because it sits at the intersection of active defense and investigation. Rather than focusing solely on building software features, a SOC Analyst monitors live environments, spots unusual patterns, and investigates clues to determine whether an alert represents benign noise or an active intrusion. This directly matches my preference for "looking for something" beneath the surface and protecting systems in real time.
+      </p>
+
+      <h3>Connection to My Academic Background</h3>
+      <p>
+        My degree in <strong>Computer Network Security</strong> at UniSZA provides the exact conceptual foundation required in a SOC—understanding network protocols, ports and services, packet flow, firewalls, access controls, and common attack techniques. Combining academic theory with hands-on wargame practice (such as OverTheWire Bandit and Natas) and programming coursework helps me read system outputs methodically and troubleshoot unfamiliar scenarios.
+      </p>
+
+      <h3>Where Network Security Is Relevant &amp; Key Security Responsibilities</h3>
+      <p>
+        Network security is core to SOC operations because attackers almost always generate network activity—reconnaissance scans, unauthorized lateral movement, command-and-control (C2) beaconing, DNS tunneling, or data exfiltration. Key security responsibilities include:
+      </p>
+      <ul>
+        <li><strong>Alert Triage &amp; Monitoring:</strong> Reviewing alerts from SIEM, IDS/IPS, firewall, and endpoint tools to separate true positives from false positives.</li>
+        <li><strong>Network Traffic &amp; Log Analysis:</strong> Correlating firewall, proxy, DNS, authentication, and packet/flow logs to trace suspicious connections.</li>
+        <li><strong>Incident Escalation &amp; Containment Support:</strong> Documenting clear timelines and indicators of compromise (IoCs), escalating confirmed incidents, and supporting containment playbooks.</li>
+        <li><strong>Detection Improvement:</strong> Refining alert thresholds and documentation based on recurring investigation patterns.</li>
+      </ul>
+    </section>
+
+    <!-- SECTION D -->
+    <section id="sec-d">
+      <div class="section-header">
+        <span class="section-tag">Section (d)</span>
+        <h2>Future Prospects and Emerging Developments</h2>
+      </div>
+      <p>
+        Modern security operations are evolving rapidly. Two major developments will reshape how SOC Analysts work over the next several years:
+      </p>
+
+      <div class="grid-2">
+        <div class="subcard">
+          <h3>1. AI &amp; Cybersecurity Automation (SOAR)</h3>
+          <p><strong>(a) How It Changes the Role:</strong> AI-assisted triage and Security Orchestration, Automation, and Response (SOAR) increasingly automate repetitive tasks like IP reputation lookups and low-severity alert enrichment. Analysts will spend less time manually copying indicators and more time investigating complex multi-stage attacks, tuning detection logic, and verifying AI-generated summaries so false negatives or hallucinations are not missed.</p>
+          <p style="margin-bottom:0;"><strong>(b) New Knowledge &amp; Skills Needed:</strong> Scripting and workflow automation (e.g., Python/JSON/APIs), critical validation of AI triage outputs, detection engineering fundamentals, and awareness of AI-enabled attacker techniques.</p>
+        </div>
+
+        <div class="subcard">
+          <h3>2. Zero Trust &amp; Cloud/Identity-Centric Architectures</h3>
+          <p><strong>(a) How It Changes the Role:</strong> Organizations no longer rely on a single castle-and-moat network perimeter. With hybrid cloud services, remote access, and Zero Trust segmentation, suspicious behavior often hides inside valid identity sessions or east-west cloud traffic rather than obvious perimeter breaches.</p>
+          <p style="margin-bottom:0;"><strong>(b) New Knowledge &amp; Skills Needed:</strong> Cloud network telemetry analysis, identity and access log correlation (SSO, MFA anomalies, privilege escalation), and understanding micro-segmentation and Zero Trust policy enforcement.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION E -->
+    <section id="sec-e">
+      <div class="section-header">
+        <span class="section-tag">Section (e)</span>
+        <h2>My Transferable Skills and Competency Gaps</h2>
+      </div>
+      <p>
+        Evaluating my current capabilities against entry-level SOC Analyst expectations shows solid foundational strengths alongside specific operational gaps to close before graduation.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Career Requirement</th>
+              <th>My Current Capability</th>
+              <th>Evidence</th>
+              <th>Gap</th>
+              <th>Improvement Needed</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Operating Systems &amp; CLI</strong></td>
+              <td>Intermediate</td>
+              <td>OverTheWire Bandit wargames; OS coursework &amp; terminal practice</td>
+              <td><span class="status-tag">Minor</span></td>
+              <td>System log querying and Linux/Windows forensic artifact triage</td>
+            </tr>
+            <tr>
+              <td><strong>Networking Fundamentals</strong></td>
+              <td>Basic–Intermediate</td>
+              <td>UniSZA Computer Network Security coursework &amp; lab exercises</td>
+              <td><span class="status-tag">Moderate</span></td>
+              <td>Deeper packet capture (PCAP) inspection &amp; traffic anomaly analysis</td>
+            </tr>
+            <tr>
+              <td><strong>Programming &amp; Web Logic</strong></td>
+              <td>Intermediate</td>
+              <td>CS programming projects; OverTheWire Natas web challenges</td>
+              <td><span class="status-tag">Minor</span></td>
+              <td>Writing scripts to parse security logs and automate indicator checks</td>
+            </tr>
+            <tr>
+              <td><strong>Communication &amp; Reporting</strong></td>
+              <td>Good</td>
+              <td>Group projects, presentations, and structured technical notes</td>
+              <td><span class="status-tag">Minor</span></td>
+              <td>Writing formal SOC incident triage summaries and escalation tickets</td>
+            </tr>
+            <tr>
+              <td><strong>SIEM &amp; SOC Tooling</strong></td>
+              <td>Beginner / Academic</td>
+              <td>Introductory security concepts and lab exposure</td>
+              <td><span class="status-tag">Significant</span></td>
+              <td>Hands-on SIEM log queries, alert triage workflows, and IR playbooks</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION F -->
+    <section id="sec-f">
+      <div class="section-header">
+        <span class="section-tag">Section (f)</span>
+        <h2>My Personal Career Development Plan</h2>
+      </div>
+      <p>
+        To close my competency gaps realistically alongside my degree studies, I have structured the following action plan:
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Goal</th>
+              <th>Action</th>
+              <th>Expected Evidence</th>
+              <th>Timeline</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Build hands-on SIEM &amp; alert triage skills</strong></td>
+              <td>Complete guided blue-team / SOC investigation labs focusing on log correlation and incident triage</td>
+              <td>Lab completion badges &amp; structured investigation write-ups</td>
+              <td>Months 1–3</td>
+            </tr>
+            <tr>
+              <td><strong>Strengthen packet &amp; CLI investigation</strong></td>
+              <td>Practice Wireshark/PCAP traffic analysis and continue OverTheWire challenges while documenting methodology</td>
+              <td>GitHub repository of analysis notes and walkthrough summaries</td>
+              <td>Months 2–4</td>
+            </tr>
+            <tr>
+              <td><strong>Develop security scripting ability</strong></td>
+              <td>Build 2 small Python scripts for parsing authentication/web logs and extracting suspicious IPs/indicators</td>
+              <td>Working code repositories with README documentation</td>
+              <td>Months 3–5</td>
+            </tr>
+            <tr>
+              <td><strong>Earn foundational security credential</strong></td>
+              <td>Prepare for and complete an entry-level defensive security or networking certification/course</td>
+              <td>Verified certificate / digital badge on LinkedIn &amp; portfolio</td>
+              <td>Months 4–6</td>
+            </tr>
+            <tr>
+              <td><strong>Prepare career-ready portfolio &amp; network</strong></td>
+              <td>Publish 3 case-study write-ups on GitHub Pages, refine CV, and join cybersecurity talks/CTFs</td>
+              <td>Live e-portfolio URL, updated CV, and event/CTF participation proof</td>
+              <td>Ongoing (Before Internship)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION G -->
+    <section id="sec-g">
+      <div class="section-header">
+        <span class="section-tag">Section (g)</span>
+        <h2>Personal Reflection</h2>
+      </div>
+
+      <div class="reflection-item">
+        <p class="reflection-q">1. What did I learn about my selected career?</p>
+        <p>I learned that being an effective SOC Analyst is far less about dramatic "hacking" and much more about disciplined triage, context-building, patience, and clear documentation. Understanding why an alert fired and communicating findings accurately to teammates is just as critical as technical tool knowledge.</p>
+      </div>
+
+      <div class="reflection-item">
+        <p class="reflection-q">2. How has my understanding of network security changed?</p>
+        <p>Previously, I viewed network security largely through individual components like firewall rules, encryption, or protocol definitions. Exploring SOC operations shifted my perspective toward continuous visibility—seeing network security as ongoing monitoring of traffic behavior, identity activity, and host logs working together.</p>
+      </div>
+
+      <div class="reflection-item">
+        <p class="reflection-q">3. Which of my existing skills could help me enter this career?</p>
+        <p>My comfort with Linux command-line environments (built through OverTheWire Bandit), web fundamentals (OverTheWire Natas), programming logic, networking coursework, and clear communication give me a strong base to learn security tools quickly and document investigations clearly.</p>
+      </div>
+
+      <div class="reflection-item">
+        <p class="reflection-q">4. What is my most important competency gap?</p>
+        <p>My biggest gap is hands-on experience with real SIEM platforms and structured alert triage workflows—specifically turning large volumes of raw logs into confident, well-supported incident conclusions under realistic conditions.</p>
+      </div>
+
+      <div class="reflection-item">
+        <p class="reflection-q">5. What is the first action I am personally committed to taking?</p>
+        <p>This week, I am committed to setting up and completing my first structured SOC/log-investigation lab exercise and publishing a clean, step-by-step write-up of what I observed in my GitHub portfolio repository.</p>
+      </div>
+    </section>
+
+    <!-- SECTION H -->
+    <section id="sec-h">
+      <div class="section-header">
+        <span class="section-tag">Section (h)</span>
+        <h2>Supporting Evidence and References</h2>
+      </div>
+      <p>
+        Replace the placeholders below with your actual screenshots, links, and cited industry references before final submission:
+      </p>
+
+      <div class="grid-2">
+        <div class="evidence-card">
+          <h3>Personal Practical Evidence</h3>
+          <ul>
+            <li><strong>OverTheWire Wargames:</strong> Progress &amp; command-line/web methodology notes from <em>Bandit</em> and <em>Natas</em> (add screenshot in <code>assets/overthewire.png</code>).</li>
+            <li><strong>Programming &amp; Coursework:</strong> Selected coding assignments and UniSZA Computer Network Security lab artifacts.</li>
+            <li><strong>Professional Profile:</strong> Updated CV / LinkedIn profile link &amp; GitHub repository link.</li>
+          </ul>
+        </div>
+
+        <div class="evidence-card">
+          <h3>External References &amp; Industry Sources</h3>
+          <ul>
+            <li><strong>Job Advertisements:</strong> 1–2 Junior / Tier-1 SOC Analyst postings (e.g., JobStreet / LinkedIn Malaysia) showing required SIEM, networking, and triage skills.</li>
+            <li><strong>Frameworks &amp; Guides:</strong> NIST Computer Security Incident Handling Guide (SP 800-61), MITRE ATT&amp;CK Framework, and OWASP Top 10.</li>
+            <li><strong>Training Platforms:</strong> OverTheWire Wargames (<code>overthewire.org</code>) and entry-level blue-team lab documentation.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      CSA30203 Special Topics in Computer Network Security · Individual e-Portfolio · Built &amp; Hosted on GitHub Pages
+    </div>
+  </footer>
+
+</body>
+</html>
